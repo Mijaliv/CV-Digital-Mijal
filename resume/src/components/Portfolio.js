@@ -256,7 +256,10 @@ const PortfolioProject = ({ project, index }) => {
 const Portfolio = () => {
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('all');
-  const categoryKeys = Object.keys(t.skills.categories);
+  // only show filters that have at least one project
+  const categoryKeys = Object.keys(t.skills.categories).filter((key) =>
+    portfolioMeta.some((meta) => meta.category === key)
+  );
 
   const projects = portfolioMeta.map((meta) => {
     const text = t.portfolio.items.find((item) => item.id === meta.id);

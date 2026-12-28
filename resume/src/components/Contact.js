@@ -1,7 +1,7 @@
 
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
-import { FaPhone, FaEnvelope, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaPhone, FaEnvelope, FaLinkedin, FaGithub, FaMapMarkerAlt, FaRegClock } from 'react-icons/fa';
 import { useInView } from 'react-intersection-observer';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -114,6 +114,14 @@ const Contact = () => {
         <ContactItem href="https://linkedin.com/in/mijalnunez" target="_blank" rel="noopener noreferrer">
           <FaLinkedin />
           <span>linkedin.com/in/mijalnunez</span>
+        </ContactItem>
+        <ContactItem href="https://github.com/Mijaliv" target="_blank" rel="noopener noreferrer">
+          <FaGithub />
+          <span>github.com/Mijaliv</span>
+        </ContactItem>
+        <ContactItem as="div">
+          <FaRegClock />
+          <span>{t.contact.availability}</span>
         </ContactItem>
       </ContactGrid>
     </ContactContainer>

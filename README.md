@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Este es mi portafolio profesional, enfocado a mi experiencia como tecnica en desarrollo de software. En este sitio, puedes explorar mis proyectos, competencias técnicas y experiencia en el campo. 
+Este es mi CV digital y portafolio profesional. Soy Técnica Superior en Desarrollo de Software, con un perfil orientado a Routing Analyst, Help Desk (Soporte Nivel 1) y Análisis de Datos, complementado con comunicación digital y producción audiovisual. En este sitio puedes explorar mi experiencia, competencias técnicas y proyectos.
 
 Accede al portafolio [aquí](https://mijaliv.github.io/CV-Digital-Mijal/).
 

@@ -28,3 +28,6 @@ storage.rules
 
 # IDX
 .idx/
+
+# Notas locales
+PLAN_ACTUALIZACION_CV.md

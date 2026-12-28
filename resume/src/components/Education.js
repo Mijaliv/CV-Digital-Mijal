@@ -44,6 +44,43 @@ const Description = styled.ul`
   padding-left: 1.5rem;
 `;
 
+const Subtitle = styled.h3`
+  font-size: 1.8rem;
+  color: ${props => props.theme.titleColor};
+  text-align: center;
+  margin: 4rem 0 2rem;
+`;
+
+const DetailList = styled.ul`
+  font-size: 1rem;
+  line-height: 1.6;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li + li {
+    margin-top: 1rem;
+  }
+
+  strong {
+    display: block;
+    color: ${props => props.theme.subtitleColor};
+  }
+`;
+
+const DetailCard = ({ items }) => (
+  <EducationItem>
+    <DetailList>
+      {items.map((item) => (
+        <li key={item.name}>
+          <strong>{item.name}</strong>
+          {item.detail}
+        </li>
+      ))}
+    </DetailList>
+  </EducationItem>
+);
+
 const Education = () => {
   const { t } = useLanguage();
 
@@ -61,6 +98,12 @@ const Education = () => {
           )}
         </EducationItem>
       ))}
+
+      <Subtitle>{t.education.certificationsTitle}</Subtitle>
+      <DetailCard items={t.education.certifications} />
+
+      <Subtitle>{t.education.languagesTitle}</Subtitle>
+      <DetailCard items={t.education.languages} />
     </EducationContainer>
   );
 };

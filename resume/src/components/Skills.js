@@ -138,19 +138,22 @@ const SkillName = styled.p`
   text-align: center;
 `;
 
-const SkillCategory = ({ title, skills }) => {
+const SkillCategory = ({ title, skills, lang }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
   return (
     <CategoryContainer ref={ref}>
       <CategoryTitle>{title}</CategoryTitle>
       {inView && (
         <SkillsGrid>
-          {skills.map((skill, index) => (
-            <SkillCard key={skill.name} delay={`${index * 0.05}s`}>
-              {skill.icon}
-              <SkillName>{skill.name}</SkillName>
-            </SkillCard>
-          ))}
+          {skills.map((skill, index) => {
+            const isTranslated = typeof skill.name !== 'string';
+            return (
+              <SkillCard key={isTranslated ? skill.name.es : skill.name} delay={`${index * 0.05}s`}>
+                {skill.icon}
+                <SkillName>{isTranslated ? skill.name[lang] : skill.name}</SkillName>
+              </SkillCard>
+            );
+          })}
         </SkillsGrid>
       )}
     </CategoryContainer>
@@ -158,7 +161,7 @@ const SkillCategory = ({ title, skills }) => {
 };
 
 const Skills = () => {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('all');
   const categoryKeys = Object.keys(t.skills.categories);
 
@@ -182,6 +185,7 @@ const Skills = () => {
           <SkillCategory
             key={key}
             title={t.skills.categories[key]}
+            lang={lang}
             skills={skillsData.filter((skill) => skill.category === key)}
           />
         ))}
